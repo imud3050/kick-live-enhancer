@@ -1,104 +1,85 @@
-# مُحسِّن KICK LIVE 4.1.3
+# KICK LIVE ENHANCER (KLE) — 4.1.3
 
-## 4.1.3 — مُحسِّن جودة الصوت
+**An independent browser extension for a more customizable Kick viewing experience.**
 
-- تمت إضافة سلسلة اختيارية لتحسين جودة الصوت منفصلة عن مُعزِّز الصوت: تحكُّم في ضوضاء الترددات المنخفضة، وتقليل التشويش، وتحسين وضوح الكلام/التفاصيل، ونقاء الصوت، وتنعيم ديناميكي لطيف.
+KICK LIVE ENHANCER adds optional audio processing, display-side image controls, playback and layout tools, chat utilities, per-channel preferences, and diagnostics to Kick.
 
-- تمت إضافة مُنزلِق لشدة الجودة. مُعطَّل افتراضيًا للحفاظ على الصوت الأصلي حتى يُفعِّله المستخدم.
+## Features
 
-- يتم الاحتفاظ بجميع الميزات الحالية: مُعزِّز الصوت، والجهير، ومُعادل الصوت خماسي النطاقات، والمُعَدِّل، وواقي الصوت، وإعدادات صور 4K المُسبقة، وغيرها.
+### Audio controls
+- Volume boost and bass control.
+- Five-band equalizer: 60 Hz, 250 Hz, 1 kHz, 4 kHz and 10 kHz.
+- Loudness normalization and Audio Protector.
+- Optional Audio Quality Enhancer with a strength control. It is disabled by default and is separate from volume boost and EQ.
 
-- لا يتم إزالة الضوضاء بالذكاء الاصطناعي: لا تتم إزالة ضوضاء الغرفة الثابتة وضوضاء الخلفية العشوائية. تعتمد المعالجة على أذونات Web Audio/CORS من المصدر.
+### Image and color controls
+- 30 display presets across natural, cinema, gaming, clarity, color and 4K-oriented styles.
+- Manual brightness, contrast, saturation, hue, sharpening, color temperature, tint, shadows and highlights controls.
+- Settings can be saved locally and used with per-channel profiles.
 
-## 4.1.2 — إعدادات صور مُحسَّنة لدقة 4K
-- تمت إضافة ستة إعدادات عرض مُخصَّصة لدقة 4K: طبيعي، تفاصيل، ألوان، ألعاب، سينما، وبث.
+### Player and viewing layout
+- Playback speed controls and VOD navigation helpers.
+- Cinema/focus viewing layouts, picture-in-picture and screenshots.
+- A–B segment repeat for supported playback.
+- Smart Dock 2.0 with movable/resizable positioning and optional auto-dimming.
+- Per-channel viewing profiles.
 
+### Diagnostics and recovery helpers
+- Extension Doctor checks extension activation, content-script initialization, navigation hooks, player, toolbar and chat detection.
+- Stream Doctor reports browser-exposed playback state, buffering estimates and dropped-frame information where available.
+- Persistent activation and route monitoring help the extension recover across Kick's single-page navigation.
 
+### Chat and saved viewing tools
+- Chat presentation and filtering utilities.
+- Session search/save helpers for supported chat interactions.
+- Saved moments and VOD watchlist tools where available in the current page/player context.
 
-## 4.1.2 — إعدادات صور مُحسَّنة لدقة 4K
+## Install
 
-- تمت إضافة ستة إعدادات عرض مُخصَّصة لدقة 4K: طبيعي، تفاصيل، ألوان، ألعاب، سينما، وبث مباشر.
+1. Download the repository as a ZIP using **Code → Download ZIP**, or use the [latest source archive](https://github.com/imud3050/kick-live-enhancer/archive/refs/heads/main.zip).
+2. Extract the ZIP to a stable folder.
+3. Open `chrome://extensions` in Chrome or another Chromium-based browser.
+4. Enable **Developer mode**.
+5. Select **Load unpacked** and choose the extracted `kick-live-enhancer` folder (the folder containing `manifest.json`).
+6. Reload any Kick tabs that were already open.
 
+The extension manifest requires Chrome 116 or later and uses Manifest V3.
 
+## Privacy
 
-## - يتم الاحتفاظ بجميع الإعدادات المسبقة 4.1.1 وجميع أشرطة التمرير اليدوية دون تغيير قيمها.
+- Settings, profiles and saved items are stored in local extension storage.
+- Diagnostics are generated in the current tab and are not uploaded.
+- This package does not add a remote analytics endpoint or external library.
 
-- تعمل الإعدادات المسبقة بدقة 4K على ضبط الحدة والتباين والتشبع والظلال والإضاءة لعرض عالي الدقة. وهي لا تُغير دقة البث المُشفّر، ولا تُجري تحسينًا للذكاء الاصطناعي، ولا تُعيد بناء التفاصيل المفقودة.
+## Important limitations
 
-## أبرز ميزات 4.1.1
+- Image presets change the displayed image only. They do **not** change the encoded stream resolution, upscale lower-resolution video to true 4K, reconstruct missing detail or convert the source into real HDR.
+- The simulated HDR preset is a visual adjustment, not real HDR source conversion.
+- Audio enhancement is tonal/dynamic processing, **not AI noise cancellation**. It does not remove arbitrary background noise or steady room hiss.
+- Web Audio processing depends on browser support and the source's Web Audio/CORS behavior.
+- Recording and some player features depend on browser permissions and the current Kick player/page context.
+- Kick may change its page structure, which can require updates to player and chat detection.
+- Browser media metrics do not equal network throughput or display latency.
+- Static QA checks do not replace testing on live streams. The included QA report states that the package has not been tested against an actual live Kick stream in this environment.
 
-### عناصر التحكم في الصورة والإعدادات المسبقة
-- تحتفظ لوحة الصورة بجميع الإعدادات المسبقة الستة الأصلية، وتضيف عشرة إعدادات أخرى: فائق الوضوح، ومحاكاة HDR، وطبيعي+، وألوان عميقة، وساطع، ورياضي، وأنمي، وناعم، وبارد، وغروب الشمس.
+## Project files
 
-- تشمل عناصر التحكم اليدوية السطوع والتباين والتشبع واللون والحدة ودرجة الحرارة والصبغة والظلال والإضاءة.
+- `manifest.json` — extension manifest.
+- `content.js` — page integration and viewing tools.
+- `background.js` — extension service worker.
+- `popup.html`, `popup.css`, `popup.js` — extension popup.
+- `recorder.html`, `recorder.js` — recording surface.
+- `route-hook.js` — route monitoring hook.
+- `icons/` — extension icons.
+- `CHANGELOG.md` — version history.
+- `QA-REPORT.md` — static QA scope and known limitations.
 
-- يتم حفظ عناصر التحكم الإضافية في اللون والإضاءة في الإعدادات المحلية وملفات تعريف القنوات.
+---
 
-- هذه تعديلات خاصة بالشاشة. محاكاة HDR ليست تحويلًا لمصدر HDR، ولا تُحسّن مرشحات CSS/SVG دقة المصدر أو تُعيد بناء التفاصيل المفقودة.
+## الوصف بالعربية
 
+إضافة مستقلة لتحسين تجربة مشاهدة البثوث على Kick. تجمع أدوات للتحكم بالصوت ومعادل الترددات، وفلاتر الصورة والألوان، وأدوات المشغّل ووضع السينما وصورة داخل صورة، وأدوات للدردشة، وملفات إعدادات لكل قناة، بالإضافة إلى أدوات تشخيص حالة المشغّل.
 
+**ملاحظة:** فلاتر الصورة لا ترفع دقة البث فعلياً إلى 4K، وتحسين الصوت ليس عزل ضوضاء بالذكاء الاصطناعي. بعض الميزات تعتمد على دعم المتصفح وبنية مشغّل Kick.
 
-تُحفظ عناصر التحكم الإضافية في اللون والإضاءة في الإعدادات المحلية وملفات تعريف القنوات.
-
-- هذه تعديلات خاصة بالشاشة. محاكاة HDR ليست تحويلًا لمصدر HDR، ولا تُحسّن مرشحات CSS/SVG دقة المصدر أو تُعيد بناء التفاصيل المفقودة.
-
-
-
-- تُستخدم الرسومات المُقدمة من المستخدم لأيقونات الإضافات بأحجام 16 و32 و48 و128 بكسل.
-
-## أبرز ميزات الإصدار 4.0.0
-
-### التفعيل الدائم واستعادة التنقل
-يتم تخزين إعداد التفعيل الرئيسي في `chrome.storage.local`. يراقب KLE الآن تنقل تطبيقات KICK أحادية الصفحة (SPA) من خلال `history.pushState` و`history.replaceState` و`popstate`، بالإضافة إلى تغييرات التجزئة وتغييرات DOM، وخيار الرجوع إلى عنوان URL افتراضي. كما يُعيد محاولة اكتشاف المشغل بعد انتقالات المسار بدلاً من الحاجة إلى تشغيل/إيقاف.
-
-### فحص الإضافات
-افتح نافذة الإضافة المنبثقة في علامة تبويب KICK واختر **تحقق الآن**. يتحقق التقرير من التفعيل، وتهيئة نص المحتوى، وخطافات مراقبة المسار، ونوع الصفحة، والمشغل، وشريط الأدوات، والدردشة، وعدد ملفات تعريف القنوات المخزنة، وحالة فحص البث.
-... ### Smart Dock 2.0
-افتح إعدادات شريط الأدوات وفعّل **تفعيل خاصية التعتيم التلقائي للشاشة**. أثناء التثبيت:
-
-- اسحب مقبض `⋮⋮` لتحريك شريط الأدوات.
-
-- اسحب مقبض تغيير الحجم لتغيير عرضه.
-
-- يتم حفظ الموضع والعرض محليًا وتثبيتهما ضمن نطاق العرض.
-
-- يمكن تفعيل أو تعطيل التعتيم التلقائي. يستعيد المؤشر/التركيز الرؤية.
-
-### الملفات الشخصية
-يتم الاحتفاظ بالإعدادات المسبقة الحالية وتخزين ملفات تعريف القنوات. كما تتضمن إعدادات ملف تعريف القناة تثبيت شريط الأدوات، والإخفاء التلقائي، والعرض.
-
-### Stream Doctor
-تعرض لوحة الأدوات الذكية وأداة Extension Doctor لقطة شاشة لأخطاء الفيديو، وحالة الإيقاف المؤقت/الاستعداد/الشبكة، وتقدير التخزين المؤقت، والإطارات المفقودة عند عرضها من قِبل المتصفح.
-
-## التثبيت/التحديث
-1. استخرج هذا الملف المضغوط إلى مجلد ثابت.
-
-2. افتح مدير إضافات المتصفح (`chrome://extensions` في متصفحات Chromium).
-
-٣. فعّل وضع المطور.
-
-٤. استخدم **تحميل الملفات غير المضغوطة** وحدد مجلد `kick-live-enhancer`.
-
-
-٥. أعد تحميل أي علامة تبويب مفتوحة في KICK بعد التثبيت/التحديث لتحميل نص المحتوى الجديد.
-
-## الخصوصية
-- تبقى الإعدادات والملفات الشخصية والعناصر المحفوظة في وحدة التخزين المحلية للإضافة.
-
-- يتم إنشاء التشخيصات في علامة التبويب الحالية ولا يتم تحميلها.
-
-- لا يتم استخدام أي خدمة عن بُعد أو نقطة نهاية تحليلية أو مكتبة خارجية إضافية.
-
-## القيود
-- قد تُغيّر KICK بنية صفحاتها؛ لذا يلزم صيانة مُحدِّدات المشغل والدردشة عند حدوث ذلك.
-
-- لا تُعادل مقاييس وسائط المتصفح إنتاجية الشبكة أو زمن استجابة العرض.
-
-- لا تضمن الإضافة إعادة اتصال HLS أو تجاوز قرارات جودة المصدر التي تتخذها KICK.
-
-- لا يُغني تقرير ضمان الجودة الآلي عن اختبار المتصفح المباشر.
-
-
-## 4.1.1 — إعدادات الجودة المسبقة
-
-يضيف هذا التحديث ثمانية إعدادات مسبقة للصور تركز على الجودة (وضوح عالي الدقة، وضوح عالي الدقة الكامل، التفاصيل، حدة متوازنة، حدة قوية، تفاصيل الظلال، وضوح البث، ووضوح الألوان). يتم الاحتفاظ بإعدادات الصور المسبقة وعناصر التحكم اليدوية الموجودة في الإصدار 4.1.0. هذه تحسينات خاصة بالشاشة فقط؛ فهي لا تزيد من دقة بث المصدر أو تعيد بناء التفاصيل المفقودة.
+KLE is an independent project and is not affiliated with, endorsed by, or officially connected to Kick.
