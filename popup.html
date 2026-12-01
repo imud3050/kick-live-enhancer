@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0f0d">
+  <title>KICK LIVE ENHANCER</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="brand-wrap">
+        <img class="brand-logo" src="icons/icon48.png" alt="">
+        <div class="brand-copy">
+          <div class="eyebrow"><span class="live-dot"></span> LIVE STREAM TOOLKIT</div>
+          <h1>KICK LIVE ENHANCER</h1>
+          <p>مركز التحكم بالمشاهدة</p>
+        </div>
+        <span class="version-chip">4.1.0</span>
+      </div>
+    </header>
+
+    <section class="state-card">
+      <div class="state-main">
+        <div class="state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="5"/></svg>
+        </div>
+        <div class="state-copy">
+          <strong>الإضافة مفعّلة</strong>
+          <span id="hint">عند فتح بث مباشر أو تسجيل VOD سيظهر شريط التحكم أسفل المشغّل.</span>
+        </div>
+      </div>
+      <button id="enabledSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="تشغيل أو إيقاف الإضافة">
+        <span class="switch-knob"></span>
+      </button>
+    </section>
+
+    <section class="doctor-card" aria-label="فحص الإضافة">
+      <div class="doctor-head"><div><strong>Extension Doctor</strong><small>فحص حالة الإضافة والمشغل والتنقل</small></div><button id="doctorRun" type="button">فحص الآن</button></div>
+      <div id="doctorResults" class="doctor-results" aria-live="polite">لم يتم تشغيل الفحص بعد.</div>
+    </section>
+
+    <section class="record-card" aria-label="تسجيل بث Kick">
+      <div class="record-top">
+        <div class="record-heading">
+          <span class="record-kicker"><span class="record-dot"></span> KLE RECORDER</span>
+          <strong>تسجيل البث</strong>
+          <span>احفظ جلسة المشاهدة على جهازك</span>
+        </div>
+        <span id="recordBadge" class="record-badge idle">غير نشط</span>
+      </div>
+      <div class="record-display">
+        <div class="record-time-wrap">
+          <span class="record-time-label">مدة التسجيل</span>
+          <span id="recordTimer" class="record-time">00:00:00</span>
+        </div>
+        <div class="record-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="record-actions">
+        <button id="recordStart" class="record-start" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>
+          <span>بدء التسجيل</span>
+        </button>
+        <button id="recordStop" class="record-stop" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          <span>إيقاف وحفظ</span>
+        </button>
+      </div>
+      <div class="record-meta">
+        <span id="recordSize"></span>
+        <span class="format-chip">WEBM · محلي</span>
+      </div>
+      <p id="recordHint">يسجل محتوى تبويب Kick الحالي مع صوته، ويستمر حتى بعد إغلاق هذه النافذة. عند الإيقاف يُحفظ ملف WebM في التنزيلات.</p>
+    </section>
+
+    <div class="section-heading"><span>أدوات المشاهدة</span><i></i><small>QUICK TOOLS</small></div>
+    <section class="quick-grid">
+      <button class="quick-action" data-action="toggle-theater" type="button" title="وضع السينما">
+        <b><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg></b><span>السينما</span>
+      </button>
+      <button class="quick-action" data-action="toggle-wide" type="button" title="توسيع المشغل">
+        <b><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><path d="M8 8 3 3m13 5 5-5M8 16l-5 5m13-5 5 5"/></svg></b><span>توسيع</span>
+      </button>
+      <button class="quick-action" data-action="toggle-focus" type="button" title="وضع التركيز">
+        <b><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></b><span>التركيز</span>
+      </button>
+      <button class="quick-action" data-action="picture-in-picture" type="button" title="مشغل مصغّر">
+        <b><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="12" width="8" height="5" rx="1"/></svg></b><span>مصغّر</span>
+      </button>
+      <button class="quick-action" data-action="screenshot" type="button" title="لقطة شاشة">
+        <b><svg viewBox="0 0 24 24"><path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></b><span>لقطة</span>
+      </button>
+      <button class="quick-action" data-action="toggle-chat" type="button" title="إظهار أو إخفاء الدردشة">
+        <b><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8m-8 4h5"/></svg></b><span>الدردشة</span>
+      </button>
+      <button class="quick-action" data-action="open-multistream" type="button" title="مشاهدة متعددة">
+        <b><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></b><span>متعدد</span>
+      </button>
+      <button class="quick-action" data-action="add-bookmark" type="button" title="حفظ اللحظة">
+        <b><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/><path d="M9 8h6"/></svg></b><span>حفظ لحظة</span>
+      </button>
+      <button class="quick-action" data-action="toggle-chat-freeze" type="button" title="تجميد الدردشة">
+        <b><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></b><span>تجميد</span>
+      </button>
+      <button class="quick-action" data-action="open-chat-window" type="button" title="نافذة الدردشة">
+        <b><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 4h8m-8 3h5"/></svg></b><span>نافذة دردشة</span>
+      </button>
+      <button class="quick-action" data-action="open-smart-tools" type="button" title="أدوات الراحة الذكية">
+        <b><svg viewBox="0 0 24 24"><path d="m12 2 1.5 6.5L20 10l-6.5 1.5L12 18l-1.5-6.5L4 10l6.5-1.5z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></b><span>ذكي</span>
+      </button>
+    </section>
+
+    <div class="section-heading"><span>الإعدادات السريعة</span><i></i><small>PLAYBACK</small></div>
+    <section class="settings-card">
+      <label class="field-row" for="defaultSpeed">
+        <span class="field-label"><span class="field-icon">↗</span><span><strong>سرعة التشغيل</strong><small>السرعة الافتراضية للتسجيلات</small></span></span>
+        <select id="defaultSpeed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1× طبيعي</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="1.75">1.75×</option>
+          <option value="2">2×</option>
+          <option value="3">3×</option>
+          <option value="4">4×</option>
+        </select>
+      </label>
+      <div class="settings-divider"></div>
+      <label class="range-field" for="defaultVolume">
+        <span><span class="field-label"><span class="field-icon">♫</span><span><strong>مستوى الصوت</strong><small>التحكم الافتراضي</small></span></span><output id="volumeOutput">100%</output></span>
+        <input id="defaultVolume" type="range" min="0" max="1000" step="5" value="100">
+      </label>
+      <p class="fine-print">قد يعتمد التضخيم والسرعة على دعم مشغل Kick ومصدر البث.</p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"><span class="status-dot"></span><span>جارٍ فحص صفحة Kick…</span></div>
+    <div class="stay-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg><span>يتحكم KLE في تبويب Kick الحالي فقط، ولا يفتح صفحات جديدة.</span></div>
+    <footer><span>KLE</span> · الإصدار 4.1.0 · إضافة مستقلة غير تابعة لمنصة Kick</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
